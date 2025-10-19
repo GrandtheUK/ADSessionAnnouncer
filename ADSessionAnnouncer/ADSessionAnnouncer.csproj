@@ -32,31 +32,23 @@
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="FrooxEngine">
-		    <HintPath>$(ResonitePath)Resonite_Data\Managed\FrooxEngine.dll</HintPath>
+		    <HintPath>$(ResonitePath)FrooxEngine.dll</HintPath>
 		    <Private>False</Private>
 		</Reference>
-		<Reference Include="FrooxEngine.Store">
-		    <HintPath>$(ResonitePath)Resonite_Data\Managed\FrooxEngine.Store.dll</HintPath>
-		    <Private>False</Private>
-		</Reference>
-		<Reference Include="SkyFrost.Base">
-		    <HintPath>$(ResonitePath)Resonite_Data\Managed\SkyFrost.Base.dll</HintPath>
-		    <Private>False</Private>
-		</Reference>
+        <Reference Include="Renderite.Shared">
+            <HintPath>$(ResonitePath)Renderite.Shared.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
 		<Reference Include="SkyFrost.Base.Models">
-		    <HintPath>$(ResonitePath)Resonite_Data\Managed\SkyFrost.Base.Models.dll</HintPath>
+		    <HintPath>$(ResonitePath)SkyFrost.Base.Models.dll</HintPath>
 		    <Private>False</Private>
 		</Reference>
 		<Reference Include="Elements.Core">
-		    <HintPath>$(ResonitePath)Resonite_Data\Managed\Elements.Core.dll</HintPath>
+		    <HintPath>$(ResonitePath)Elements.Core.dll</HintPath>
 		    <Private>False</Private>
 		</Reference>
 		<Reference Include="System.net.Http">
-			<HintPath>$(ResonitePath)Resonite_Data\Managed\System.net.Http.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="System.Text.Json">
-			<HintPath>$(ResonitePath)Resonite_Data\Managed\System.Text.Json.dll</HintPath>
+			<HintPath>$(ResonitePath)System.net.Http.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 		
