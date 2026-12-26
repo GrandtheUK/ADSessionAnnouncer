@@ -89,6 +89,7 @@ public class ADSessionAnnouncer : ResoniteMod {
 			string Logo = Config?.GetValue(LogoUri) ?? "";
 			string Community = Config?.GetValue(CommunityName) ?? "No Community";
 			string Discord = Config?.GetValue(DiscordLink) ?? "";
+			_worlds.Clear();
 			Engine.Current.WorldManager.GetWorlds(_worlds);
 
 
@@ -154,12 +155,12 @@ public class ADSessionAnnouncer : ResoniteMod {
 					String _ = await response.Result.Content.ReadAsStringAsync();
 					if (!response.Result.IsSuccessStatusCode) {
 						if (Config.GetValue(debug_log))
-							Error($"Announcing {w.SessionId} was unsuccessful at {DateTime.Now}");
+							Error($"Announcing {w.SessionId} was unsuccessful at {DateTime.Now}: {response.Result}");
 					}
-				} catch (Exception) {
+				} catch (Exception e) {
 					// if connection has an exception for any reason the announcement has failed
 					if (Config.GetValue(debug_log))
-						Error($"Announcing unsuccessful at {DateTime.Now}");
+						Error($"Announcing unsuccessful at {DateTime.Now}: {e}");
 				}
 			}
 
