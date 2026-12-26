@@ -3,7 +3,7 @@
 		<RootNamespace>ADSessionAnnouncer</RootNamespace>
 		<AssemblyName>ADSessionAnnouncer</AssemblyName>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-		<TargetFramework>net9</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<FileAlignment>512</FileAlignment>
 		<LangVersion>11.0</LangVersion>
 		<Nullable>enable</Nullable>

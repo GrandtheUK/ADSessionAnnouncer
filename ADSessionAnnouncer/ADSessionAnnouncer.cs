@@ -48,6 +48,9 @@ public class ADSessionAnnouncer : ResoniteMod {
 	[AutoRegisterConfigKey] public static readonly ModConfigurationKey<List<ADSession>> Sessions =
 		new("Sessions", "List of Configs for sessions", () => new List<ADSession>());
 
+	[AutoRegisterConfigKey] public static readonly ModConfigurationKey<bool> debug_log = new("debug",
+		"Debug toggle for high amounts of logging, DO NOT ENABLE IN PRODUCTION", () => false);
+
 	public override void OnEngineInit() {
 		if (!ModLoader.IsHeadless) {
 			Msg("This mod should only be ran on headlesses. Please remove this mod on non-headlesses");
@@ -110,7 +113,8 @@ public class ADSessionAnnouncer : ResoniteMod {
 				ADSession ad = ADList.Find(ad => { return ad["SessionId"] == w.SessionId; });
 				// If a session isn't set to RegisteredUsers and hidden from the normal session browser, do not announce
 				if (w.AccessLevel != SessionAccessLevel.RegisteredUsers || !w.HideFromListing) {
-					Msg(
+					if (Config.GetValue(debug_log))
+						Msg(
 						$"Session {w.SessionId} is not set to RegisteredUsers and isn't hidden from the Session Browser. Not Announcing. accessLevel: {w.AccessLevel}, hidden:{w.HideFromListing}");
 					continue;
 				}
@@ -149,11 +153,13 @@ public class ADSessionAnnouncer : ResoniteMod {
 					// Wait for response to check if successful and log the success or failure
 					String _ = await response.Result.Content.ReadAsStringAsync();
 					if (!response.Result.IsSuccessStatusCode) {
-						Error($"Announcing {w.SessionId} was unsuccessful at {DateTime.Now}");
+						if (Config.GetValue(debug_log))
+							Error($"Announcing {w.SessionId} was unsuccessful at {DateTime.Now}");
 					}
 				} catch (Exception) {
 					// if connection has an exception for any reason the announcement has failed
-					Error($"Announcing unsuccessful at {DateTime.Now}");
+					if (Config.GetValue(debug_log))
+						Error($"Announcing unsuccessful at {DateTime.Now}");
 				}
 			}
 
