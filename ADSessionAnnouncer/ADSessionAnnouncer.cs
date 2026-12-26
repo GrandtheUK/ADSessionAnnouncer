@@ -15,7 +15,7 @@ namespace ADSessionAnnouncer;
 using ADSession = Dictionary<string,string>;
 
 public class ADSessionAnnouncer : ResoniteMod {
-	internal const string VERSION_CONSTANT = "1.2.0";
+	internal const string VERSION_CONSTANT = "1.3.0";
 	public override string Name => "ADSessionAnnouncer";
 	public override string Author => "Grand";
 	public static ModConfiguration? Config;
